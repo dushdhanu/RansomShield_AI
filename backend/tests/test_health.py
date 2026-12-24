@@ -13,3 +13,12 @@ def test_health_check() -> None:
         "service": "RansomShield AI",
         "version": "0.1.0",
     }
+
+
+def test_health_check_cors_headers() -> None:
+    response = client.get(
+        "/api/health",
+        headers={"Origin": "http://localhost:5173"},
+    )
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:5173"
