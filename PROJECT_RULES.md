@@ -81,3 +81,6 @@ The following features are explicitly excluded:
 8. Update `PROGRESS.md` after each task.
 9. Commit and push only when explicitly instructed.
 10. **Language:** Explain to the user in simple Singlish; write all code, comments, documentation, and commit messages in English.
+
+### Workflow for Each Branch Task
+Workflow for each branch task: update `develop` first; create the named branch from `develop` (if it exists, use it and merge `develop` into it). Show a short plan and wait for `"ok"`. Build only that task, run tests, and explain in simple Singlish how I can check it. After I say `"done"`, update `PROGRESS.md`, commit, push and give me the pull request link into `develop`.
