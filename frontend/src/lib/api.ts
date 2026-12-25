@@ -1,9 +1,21 @@
 import axios from "axios";
 
+export const AUTH_TOKEN_KEY = "ransomshield_access_token";
+
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000",
-  timeout: 5000,
+  timeout: 10000,
 });
+
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem(AUTH_TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export type UserRole = "admin" | "security_officer" | "employee";
 
 export interface HealthResponse {
   status: string;
@@ -11,7 +23,86 @@ export interface HealthResponse {
   version: string;
 }
 
+export interface Organisation {
+  id: number;
+  name: string;
+  industry: string | null;
+  size_band: string | null;
+}
+
+export interface User {
+  id: number;
+  organisation_id: number;
+  email: string;
+  full_name: string;
+  role: UserRole;
+  is_active: boolean;
+}
+
+export interface AuthResponse {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+  user: User;
+  organisation: Organisation;
+}
+
+export interface AuthMeResponse {
+  user: User;
+  organisation: Organisation;
+}
+
+export interface RegisterOrgPayload {
+  organisation_name: string;
+  industry?: string;
+  size_band?: string;
+  full_name: string;
+  email: string;
+  password: string;
+}
+
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const { data } = await apiClient.get<HealthResponse>("/api/health");
   return data;
+}
+
+export async function registerOrg(
+  payload: RegisterOrgPayload
+): Promise<AuthResponse> {
+  const { data } = await apiClient.post<AuthResponse>(
+    "/api/auth/register",
+    payload
+  );
+  return data;
+}
+
+export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
+  const { data } = await apiClient.post<AuthResponse>(
+    "/api/auth/login",
+    payload
+  );
+  return data;
+}
+
+export async function fetchMe(): Promise<AuthMeResponse> {
+  const { data } = await apiClient.get<AuthMeResponse>("/api/auth/me");
+  return data;
+}
+
+export function extractApiError(error: unknown, fallback: string): string {
+  if (axios.isAxiosError(error)) {
+    const detail = error.response?.data?.detail;
+    if (typeof detail === "string" && detail.trim()) {
+      return detail;
+    }
+    if (Array.isArray(detail) && detail.length > 0 && detail[0]?.msg) {
+      return String(detail[0].msg);
+    }
+  }
+  return fallback;
 }
