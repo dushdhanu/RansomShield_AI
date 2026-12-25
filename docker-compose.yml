@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-ransomshield}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_local_env}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,7 +22,7 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://ransomshield:change_me_in_local_env@db:5432/ransomshield}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ransomshield}:${POSTGRES_PASSWORD:-change_me_in_local_env}@db:5432/${POSTGRES_DB:-ransomshield}
       SECRET_KEY: ${SECRET_KEY:-dev_only_replace_in_env}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
