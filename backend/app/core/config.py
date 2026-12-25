@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     database_url: str = (
         "postgresql+psycopg://ransomshield:change_me_in_local_env@localhost:5432/ransomshield"
     )
-    secret_key: str = "dev_only_replace_in_env"
+    secret_key: str = "dev_only_replace_in_env_with_32plus_byte_secret_key"
     access_token_expire_minutes: int = 30
     cors_origins: str = "http://localhost:5173"
 
