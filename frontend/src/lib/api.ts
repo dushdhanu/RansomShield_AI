@@ -66,6 +66,22 @@ export interface LoginPayload {
   password: string;
 }
 
+export interface CreateUserPayload {
+  full_name: string;
+  email: string;
+  role: UserRole;
+  temporary_password?: string;
+}
+
+export interface CreateUserResponse {
+  user: User;
+  temporary_password: string;
+}
+
+export interface UserListResponse {
+  users: User[];
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const { data } = await apiClient.get<HealthResponse>("/api/health");
   return data;
@@ -91,6 +107,28 @@ export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
 
 export async function fetchMe(): Promise<AuthMeResponse> {
   const { data } = await apiClient.get<AuthMeResponse>("/api/auth/me");
+  return data;
+}
+
+export async function fetchUsers(): Promise<User[]> {
+  const { data } = await apiClient.get<UserListResponse>("/api/users");
+  return data.users;
+}
+
+export async function createUser(
+  payload: CreateUserPayload
+): Promise<CreateUserResponse> {
+  const { data } = await apiClient.post<CreateUserResponse>(
+    "/api/users",
+    payload
+  );
+  return data;
+}
+
+export async function deactivateUser(userId: number): Promise<User> {
+  const { data } = await apiClient.patch<User>(
+    `/api/users/${userId}/deactivate`
+  );
   return data;
 }
 
