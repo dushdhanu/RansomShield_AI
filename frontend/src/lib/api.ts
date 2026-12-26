@@ -122,6 +122,37 @@ export interface AssessmentRiskSummaryItem {
   completed_at: string | null;
 }
 
+export type PriorityLevel = "low" | "medium" | "high" | "critical";
+export type RecommendationStatus = "open" | "in_progress" | "completed";
+
+export interface Recommendation {
+  id: number;
+  organisation_id: number;
+  assessment_id: number | null;
+  category: string;
+  priority: PriorityLevel;
+  title: string;
+  description: string;
+  owner: string | null;
+  status: RecommendationStatus;
+  due_date: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface GenerateRecommendationsResponse {
+  assessment_id: number;
+  generated_count: number;
+  recommendations: Recommendation[];
+}
+
+export interface UpdateRecommendationPayload {
+  owner?: string | null;
+  status?: RecommendationStatus;
+  due_date?: string | null;
+  priority?: PriorityLevel;
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const { data } = await apiClient.get<HealthResponse>("/api/health");
   return data;
@@ -193,6 +224,38 @@ export async function fetchAssessmentRiskReport(
 ): Promise<RiskReportResponse> {
   const { data } = await apiClient.get<RiskReportResponse>(
     `/api/risk/assessments/${assessmentId}`
+  );
+  return data;
+}
+
+export async function generateRecommendations(
+  assessmentId: number
+): Promise<GenerateRecommendationsResponse> {
+  const { data } = await apiClient.post<GenerateRecommendationsResponse>(
+    `/api/recommendations/assessments/${assessmentId}/generate`
+  );
+  return data;
+}
+
+export async function fetchRecommendations(filters?: {
+  assessment_id?: number;
+  status?: RecommendationStatus;
+  priority?: PriorityLevel;
+}): Promise<Recommendation[]> {
+  const { data } = await apiClient.get<{ recommendations: Recommendation[] }>(
+    "/api/recommendations",
+    { params: filters }
+  );
+  return data.recommendations;
+}
+
+export async function updateRecommendation(
+  recommendationId: number,
+  payload: UpdateRecommendationPayload
+): Promise<Recommendation> {
+  const { data } = await apiClient.patch<Recommendation>(
+    `/api/recommendations/${recommendationId}`,
+    payload
   );
   return data;
 }

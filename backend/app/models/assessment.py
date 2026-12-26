@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -226,7 +227,9 @@ class Recommendation(TimestampMixin, Base):
     priority: Mapped[str] = mapped_column(String(16), nullable=False, default="medium")
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False)
+    owner: Mapped[str | None] = mapped_column(String(150), nullable=True)
     status: Mapped[str] = mapped_column(String(24), nullable=False, default="open")
+    due_date: Mapped[date | None] = mapped_column(Date, nullable=True)
 
     organisation: Mapped[Organisation] = relationship(back_populates="recommendations")
     assessment: Mapped[Assessment | None] = relationship(back_populates="recommendations")
