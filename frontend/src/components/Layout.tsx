@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   Activity,
   AlertTriangle,
+  BarChart3,
   BookOpen,
   Building2,
   CheckCircle2,
@@ -29,6 +30,12 @@ interface NavItem {
 const navItems: NavItem[] = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/assessment", label: "Risk Assessment", icon: ClipboardCheck },
+  {
+    to: "/risk-report",
+    label: "Risk Report",
+    icon: BarChart3,
+    roles: ["admin", "security_officer"],
+  },
   { to: "/awareness", label: "Employee Awareness", icon: BookOpen },
   { to: "/prevention", label: "Prevention Guide", icon: ShieldCheck },
   { to: "/recovery", label: "Recovery Playbook", icon: LifeBuoy },
