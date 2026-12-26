@@ -82,6 +82,46 @@ export interface UserListResponse {
   users: User[];
 }
 
+export type RiskLevel = "Low" | "Medium" | "High" | "Critical";
+
+export interface CategoryRisk {
+  id: number;
+  category: string;
+  category_label: string;
+  impact: number;
+  likelihood: number;
+  score: number;
+  risk_level: RiskLevel;
+  weak_count: number;
+  total_count: number;
+  explanation: string;
+  calculated_at: string;
+}
+
+export interface RiskReportResponse {
+  assessment_id: number;
+  assessment_title: string;
+  assessment_type: string;
+  status: string;
+  overall_score: number;
+  overall_risk_level: RiskLevel;
+  overall_explanation: string;
+  formula_note: string;
+  prototype_disclaimer: string;
+  categories: CategoryRisk[];
+}
+
+export interface AssessmentRiskSummaryItem {
+  assessment_id: number;
+  title: string;
+  assessment_type: string;
+  status: string;
+  overall_score: number | null;
+  overall_risk_level: RiskLevel | null;
+  created_at: string;
+  completed_at: string | null;
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const { data } = await apiClient.get<HealthResponse>("/api/health");
   return data;
@@ -128,6 +168,31 @@ export async function createUser(
 export async function deactivateUser(userId: number): Promise<User> {
   const { data } = await apiClient.patch<User>(
     `/api/users/${userId}/deactivate`
+  );
+  return data;
+}
+
+export async function fetchRiskSummary(): Promise<AssessmentRiskSummaryItem[]> {
+  const { data } = await apiClient.get<{
+    assessments: AssessmentRiskSummaryItem[];
+  }>("/api/risk/summary");
+  return data.assessments;
+}
+
+export async function calculateAssessmentRisk(
+  assessmentId: number
+): Promise<RiskReportResponse> {
+  const { data } = await apiClient.post<RiskReportResponse>(
+    `/api/risk/assessments/${assessmentId}/calculate`
+  );
+  return data;
+}
+
+export async function fetchAssessmentRiskReport(
+  assessmentId: number
+): Promise<RiskReportResponse> {
+  const { data } = await apiClient.get<RiskReportResponse>(
+    `/api/risk/assessments/${assessmentId}`
   );
   return data;
 }

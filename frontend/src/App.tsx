@@ -12,6 +12,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import PreventionPage from "./pages/PreventionPage";
 import RecoveryPage from "./pages/RecoveryPage";
 import RegisterPage from "./pages/RegisterPage";
+import RiskReportPage from "./pages/RiskReportPage";
 
 export default function App() {
   return (
@@ -25,6 +26,14 @@ export default function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/assessment" element={<AssessmentPage />} />
+              <Route
+                path="/risk-report"
+                element={
+                  <ProtectedRoute allowedRoles={["admin", "security_officer"]}>
+                    <RiskReportPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="/awareness" element={<AwarenessPage />} />
               <Route path="/prevention" element={<PreventionPage />} />
               <Route path="/recovery" element={<RecoveryPage />} />
