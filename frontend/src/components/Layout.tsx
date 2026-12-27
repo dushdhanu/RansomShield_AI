@@ -13,6 +13,7 @@ import {
   LogOut,
   Shield,
   ShieldCheck,
+  Siren,
   Users,
 } from "lucide-react";
 
@@ -38,6 +39,7 @@ const navItems: NavItem[] = [
   },
   { to: "/awareness", label: "Employee Awareness", icon: BookOpen },
   { to: "/prevention", label: "Prevention Guide", icon: ShieldCheck },
+  { to: "/incidents", label: "Incidents", icon: Siren },
   { to: "/recovery", label: "Recovery Playbook", icon: LifeBuoy },
   {
     to: "/admin",
