@@ -7,6 +7,7 @@ import AdminPage from "./pages/AdminPage";
 import AssessmentPage from "./pages/AssessmentPage";
 import AwarenessPage from "./pages/AwarenessPage";
 import DashboardPage from "./pages/DashboardPage";
+import IncidentsPage from "./pages/IncidentsPage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import PreventionPage from "./pages/PreventionPage";
@@ -36,6 +37,7 @@ export default function App() {
               />
               <Route path="/awareness" element={<AwarenessPage />} />
               <Route path="/prevention" element={<PreventionPage />} />
+              <Route path="/incidents" element={<IncidentsPage />} />
               <Route path="/recovery" element={<RecoveryPage />} />
               <Route
                 path="/admin"

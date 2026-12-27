@@ -209,6 +209,35 @@ export interface UpdateRecommendationPayload {
   priority?: PriorityLevel;
 }
 
+export type IncidentStatus = "open" | "contained" | "recovering" | "resolved";
+
+export interface Incident {
+  id: number;
+  organisation_id: number;
+  reported_by_user_id: number | null;
+  title: string;
+  description: string;
+  severity: PriorityLevel;
+  status: IncidentStatus;
+  detected_at: string | null;
+  resolved_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CreateIncidentPayload {
+  title: string;
+  description: string;
+  severity: PriorityLevel;
+}
+
+export interface UpdateIncidentPayload {
+  title?: string;
+  description?: string;
+  severity?: PriorityLevel;
+  status?: IncidentStatus;
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const { data } = await apiClient.get<HealthResponse>("/api/health");
   return data;
@@ -351,6 +380,42 @@ export async function updateRecommendation(
 ): Promise<Recommendation> {
   const { data } = await apiClient.patch<Recommendation>(
     `/api/recommendations/${recommendationId}`,
+    payload
+  );
+  return data;
+}
+
+export async function fetchIncidents(filters?: {
+  status?: IncidentStatus;
+  severity?: PriorityLevel;
+}): Promise<Incident[]> {
+  const { data } = await apiClient.get<{ incidents: Incident[] }>(
+    "/api/incidents",
+    { params: filters }
+  );
+  return data.incidents;
+}
+
+export async function fetchIncident(incidentId: number): Promise<Incident> {
+  const { data } = await apiClient.get<Incident>(
+    `/api/incidents/${incidentId}`
+  );
+  return data;
+}
+
+export async function createIncident(
+  payload: CreateIncidentPayload
+): Promise<Incident> {
+  const { data } = await apiClient.post<Incident>("/api/incidents", payload);
+  return data;
+}
+
+export async function updateIncident(
+  incidentId: number,
+  payload: UpdateIncidentPayload
+): Promise<Incident> {
+  const { data } = await apiClient.patch<Incident>(
+    `/api/incidents/${incidentId}`,
     payload
   );
   return data;
