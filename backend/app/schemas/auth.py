@@ -2,6 +2,8 @@ import re
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.models import UserRole
+
 EMAIL_REGEX = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -41,10 +43,18 @@ class RegisterOrgRequest(BaseModel):
     def validate_email(cls, value: str) -> str:
         return _normalize_email(value)
 
+    @field_validator("password")
+    @classmethod
+    def validate_password_not_blank(cls, value: str) -> str:
+        if len(value.strip()) < 8:
+            raise ValueError("Password must contain at least 8 non-space characters")
+        return value
+
 
 class LoginRequest(BaseModel):
     email: str = Field(min_length=5, max_length=255)
     password: str = Field(min_length=1, max_length=128)
+    role: UserRole | None = None
 
     @field_validator("email")
     @classmethod

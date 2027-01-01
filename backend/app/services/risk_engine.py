@@ -17,8 +17,8 @@ from app.models import (
 )
 
 PROTOTYPE_DISCLAIMER = (
-    "Note: These risk scores use prototype rules for a university project "
-    "and do not represent a certified security standard."
+    "Note: These risk scores use rule-based criteria for internal company "
+    "readiness assessment and do not represent a certified security standard."
 )
 
 FORMULA_NOTE = (

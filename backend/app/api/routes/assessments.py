@@ -275,7 +275,7 @@ def submit_assessment_answers(
     for item in payload.answers:
         if item.question_id not in valid_question_ids:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=(
                     f"Question {item.question_id} is not an active "
                     f"{assessment.assessment_type} question"
@@ -283,7 +283,7 @@ def submit_assessment_answers(
             )
         if item.answer_value.value not in allowed_values:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=(
                     f"Answer '{item.answer_value.value}' is not valid for "
                     f"{assessment.assessment_type} assessments"

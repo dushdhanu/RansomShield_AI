@@ -108,6 +108,15 @@ def login(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    if payload.role is not None and user.role != payload.role.value:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=(
+                f"This account is registered as '{user.role}'. "
+                "Please select the matching role to sign in."
+            ),
+        )
+
     organisation = db.get(Organisation, user.organisation_id)
     if organisation is None:
         raise HTTPException(

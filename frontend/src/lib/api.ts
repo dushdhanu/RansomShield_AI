@@ -64,6 +64,7 @@ export interface RegisterOrgPayload {
 export interface LoginPayload {
   email: string;
   password: string;
+  role?: UserRole;
 }
 
 export interface CreateUserPayload {
@@ -236,6 +237,26 @@ export interface UpdateIncidentPayload {
   description?: string;
   severity?: PriorityLevel;
   status?: IncidentStatus;
+}
+
+export interface DashboardSummary {
+  role: UserRole;
+  organisation_name: string;
+  overall_risk_score: number | null;
+  overall_risk_level: RiskLevel | null;
+  latest_scored_assessment_title: string | null;
+  org_assessments_total: number;
+  org_assessments_completed: number;
+  awareness_assessments_total: number;
+  awareness_questions_total: number;
+  my_awareness_answered_count: number;
+  open_recommendations: number;
+  in_progress_recommendations: number;
+  completed_recommendations: number;
+  open_incidents: number;
+  active_incidents: number;
+  resolved_incidents: number;
+  total_users: number | null;
 }
 
 export async function fetchHealth(): Promise<HealthResponse> {
@@ -417,6 +438,13 @@ export async function updateIncident(
   const { data } = await apiClient.patch<Incident>(
     `/api/incidents/${incidentId}`,
     payload
+  );
+  return data;
+}
+
+export async function fetchDashboardSummary(): Promise<DashboardSummary> {
+  const { data } = await apiClient.get<DashboardSummary>(
+    "/api/dashboard/summary"
   );
   return data;
 }
