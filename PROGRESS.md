@@ -10,7 +10,8 @@
 ### Stages 3–6 & Company Platform Polish (`feature/final-features`)
 - **Date:** 2027-01-01
 - **What was done:**
-  - **UI & Company Branding:** Updated all placeholders/copy to company/enterprise platform wording, added app-wide Dark/Light theme toggle (`ThemeContext`, `ThemeToggle`), added Show/Hide password toggles on Login & Register, and clarified Organisation Size label.
+  - **UI & Company Branding:** Updated all placeholders/copy to company/enterprise platform wording, added app-wide Dark/Light theme toggle (`ThemeContext`, `ThemeToggle`), added Show/Hide password toggles on Login & Register, added Role-Based Sign In (`Admin`, `Security Officer`, `Employee`) with backend role-mismatch validation, and clarified Organisation Size label.
+  - **Verification:** `pytest -v` (58 passed), `npm run lint` (0 errors), `npm run build` (0 errors), `docker compose config -q` (exit 0).
   - **Stage 3 (Dashboard):** Built role- and tenant-scoped `GET /api/dashboard/summary`, live `DashboardPage.tsx` with loading/empty/error states, and `test_dashboard.py`.
   - **Stage 4 (Security Review):** Added HTTP security headers middleware (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, auth `Cache-Control: no-store`), whitespace password rejection, Starlette `HTTP_422_UNPROCESSABLE_CONTENT` fix, and `test_security_review.py` (including full E2E workflow).
   - **Stage 5 (Docker & CI):** Added frontend ESLint (`npm run lint`), `.dockerignore` files, backend Docker Compose healthcheck, and `.github/workflows/ci.yml` (`pytest`, `npm run lint`, `npm run build`).

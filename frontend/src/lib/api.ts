@@ -64,6 +64,7 @@ export interface RegisterOrgPayload {
 export interface LoginPayload {
   email: string;
   password: string;
+  role?: UserRole;
 }
 
 export interface CreateUserPayload {

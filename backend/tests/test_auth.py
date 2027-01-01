@@ -195,3 +195,45 @@ def test_backend_role_check_enforced(client: TestClient, db_session: Session) ->
         ).status_code
         == 403
     )
+
+
+def test_login_role_selector_validation(
+    client: TestClient, db_session: Session
+) -> None:
+    org = Organisation(name="Role Login Org")
+    db_session.add(org)
+    db_session.flush()
+
+    employee = User(
+        organisation_id=org.id,
+        email="staff@role-login.local",
+        full_name="Staff User",
+        password_hash=hash_password("StaffPass123!"),
+        role=UserRole.EMPLOYEE.value,
+    )
+    db_session.add(employee)
+    db_session.commit()
+
+    # Mismatched role -> 403
+    mismatch = client.post(
+        "/api/auth/login",
+        json={
+            "email": "staff@role-login.local",
+            "password": "StaffPass123!",
+            "role": "admin",
+        },
+    )
+    assert mismatch.status_code == 403
+    assert "employee" in mismatch.json()["detail"]
+
+    # Matching role -> 200
+    matched = client.post(
+        "/api/auth/login",
+        json={
+            "email": "staff@role-login.local",
+            "password": "StaffPass123!",
+            "role": "employee",
+        },
+    )
+    assert matched.status_code == 200
+    assert matched.json()["user"]["role"] == "employee"
