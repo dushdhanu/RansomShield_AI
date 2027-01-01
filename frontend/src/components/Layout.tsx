@@ -97,7 +97,7 @@ export default function Layout() {
             </p>
             <p className="text-xs text-slate-400 truncate flex items-center gap-1">
               <Building2 className="h-3 w-3 shrink-0" />
-              {organisation?.name || "Workspace"}
+              {organisation?.name || "Company Workspace"}
             </p>
           </div>
         </div>

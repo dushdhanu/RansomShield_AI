@@ -1,11 +1,21 @@
 # Project Progress — RansomShield AI
 
 ## Current Status
-- **Current Stage:** `feature/final-features` — Stage 2 (Recovery Guide) completed; next up is Stage 3 (Dashboard)
+- **Current Stage:** All stages (1–6) complete on `feature/final-features` — ready for PR into `develop` and release to `main`
 - **Active Branch:** `feature/final-features`
-- **App Code Written:** Auth, User Management, Assessments, Risk Engine, Recommendations, Incidents, Recovery Guide
+- **App Code Written:** Complete Company Ransomware Readiness Platform (Auth, Users, Assessments, Risk Engine, Recommendations, Incidents, Recovery Guide, Live Dashboard, Dark/Light Theme, Security Hardening, Docker/CI, Synthetic Company Demo Data & Docs)
 
 ## Completed Log
+
+### Stages 3–6 & Company Platform Polish (`feature/final-features`)
+- **Date:** 2027-01-01
+- **What was done:**
+  - **UI & Company Branding:** Updated all placeholders/copy to company/enterprise platform wording, added app-wide Dark/Light theme toggle (`ThemeContext`, `ThemeToggle`), added Show/Hide password toggles on Login & Register, and clarified Organisation Size label.
+  - **Stage 3 (Dashboard):** Built role- and tenant-scoped `GET /api/dashboard/summary`, live `DashboardPage.tsx` with loading/empty/error states, and `test_dashboard.py`.
+  - **Stage 4 (Security Review):** Added HTTP security headers middleware (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, auth `Cache-Control: no-store`), whitespace password rejection, Starlette `HTTP_422_UNPROCESSABLE_CONTENT` fix, and `test_security_review.py` (including full E2E workflow).
+  - **Stage 5 (Docker & CI):** Added frontend ESLint (`npm run lint`), `.dockerignore` files, backend Docker Compose healthcheck, and `.github/workflows/ci.yml` (`pytest`, `npm run lint`, `npm run build`).
+  - **Stage 6 (Final Docs & Demo):** Added `backend/app/db/seed_demo_company.py` (`Apex Logistics Ltd (Synthetic Demo)`), `docs/DEMO_SCRIPT.md`, and updated `README.md` with Mermaid diagrams and API summary table.
+  - **Verification:** `pytest -v` (57 passed), `npm run lint` (0 errors), `npm run build` (0 errors), `docker compose config -q` (exit 0).
 
 ### Stage 2 — Safe Recovery Guide Checklist (`feature/final-features`)
 - **Date:** 2026-12-27
@@ -30,7 +40,4 @@
   - Created `PROGRESS.md` to track day-by-day progress.
 
 ## Next Up
-- Stage 3: Dashboard summary API and dynamic Dashboard page (`feature/final-features`).
-- Stage 4: Security review & fixes.
-- Stage 5: Docker & GitHub Actions CI.
-- Stage 6: Final docs, diagrams, synthetic demo data & full E2E test.
+- Merge `feature/final-features` into `develop`, verify GitHub Actions CI is green, and merge `develop` into `main` for release.

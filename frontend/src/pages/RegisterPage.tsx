@@ -60,10 +60,11 @@ export default function RegisterPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold text-white">
-              Register Organisation
+              Register Company Workspace
             </h1>
             <p className="text-xs text-slate-400">
-              Create your isolated tenant workspace and initial admin account
+              Create your company&apos;s isolated security workspace and initial
+              admin account
             </p>
           </div>
         </div>
@@ -90,7 +91,7 @@ export default function RegisterPage() {
               minLength={2}
               value={organisationName}
               onChange={(e) => setOrganisationName(e.target.value)}
-              placeholder="Demo University Cyber Lab"
+              placeholder="Apex Financial Services Ltd"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
             />
           </div>
@@ -108,7 +109,7 @@ export default function RegisterPage() {
                 type="text"
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                placeholder="Education"
+                placeholder="Financial Services"
                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
@@ -170,7 +171,7 @@ export default function RegisterPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@demo-org.local"
+              placeholder="admin@company.com"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
             />
           </div>

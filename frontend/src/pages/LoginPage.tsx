@@ -58,7 +58,7 @@ export default function LoginPage() {
           <div>
             <h1 className="text-xl font-bold text-white">RansomShield AI</h1>
             <p className="text-xs text-slate-400">
-              Sign in to your organisation workspace
+              Sign in to your company workspace
             </p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@demo-org.local"
+              placeholder="admin@company.com"
               className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
             />
           </div>

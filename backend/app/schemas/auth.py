@@ -41,6 +41,13 @@ class RegisterOrgRequest(BaseModel):
     def validate_email(cls, value: str) -> str:
         return _normalize_email(value)
 
+    @field_validator("password")
+    @classmethod
+    def validate_password_not_blank(cls, value: str) -> str:
+        if len(value.strip()) < 8:
+            raise ValueError("Password must contain at least 8 non-space characters")
+        return value
+
 
 class LoginRequest(BaseModel):
     email: str = Field(min_length=5, max_length=255)
