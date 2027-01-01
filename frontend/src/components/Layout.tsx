@@ -19,6 +19,7 @@ import {
 
 import { useAuth } from "../context/AuthContext";
 import { fetchHealth, type HealthResponse, type UserRole } from "../lib/api";
+import ThemeToggle from "./ThemeToggle";
 
 interface NavItem {
   to: string;
@@ -153,6 +154,8 @@ export default function Layout() {
               <span className="text-xs text-slate-500">Checking...</span>
             )}
           </div>
+
+          <ThemeToggle className="w-full" />
 
           <button
             type="button"

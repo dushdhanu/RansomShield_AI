@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { AlertCircle, Building2, Shield } from "lucide-react";
+import { AlertCircle, Building2, Eye, EyeOff, Shield } from "lucide-react";
 
+import ThemeToggle from "../components/ThemeToggle";
 import { useAuth } from "../context/AuthContext";
 import { extractApiError } from "../lib/api";
 
@@ -15,6 +16,7 @@ export default function RegisterPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -46,7 +48,11 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 relative">
+      <div className="absolute top-5 right-5">
+        <ThemeToggle />
+      </div>
+
       <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl">
         <div className="flex items-center gap-3 mb-6">
           <div className="rounded-xl bg-emerald-500/15 p-3 text-emerald-400">
@@ -112,7 +118,7 @@ export default function RegisterPage() {
                 htmlFor="sizeBand"
                 className="block text-xs font-medium text-slate-300 mb-1.5"
               >
-                Size Band (optional)
+                Organisation Size (Employees, optional)
               </label>
               <select
                 id="sizeBand"
@@ -120,11 +126,11 @@ export default function RegisterPage() {
                 onChange={(e) => setSizeBand(e.target.value)}
                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
               >
-                <option value="">Select size</option>
-                <option value="1-50">1-50</option>
-                <option value="51-250">51-250</option>
-                <option value="251-1000">251-1000</option>
-                <option value="1000+">1000+</option>
+                <option value="">Select employee count</option>
+                <option value="1-50">1–50 employees</option>
+                <option value="51-250">51–250 employees</option>
+                <option value="251-1000">251–1000 employees</option>
+                <option value="1000+">1000+ employees</option>
               </select>
             </div>
           </div>
@@ -176,17 +182,31 @@ export default function RegisterPage() {
             >
               Password (minimum 8 characters)
             </label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={8}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-lg border border-slate-700 bg-slate-950 pl-3 pr-10 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-white"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
+            </div>
           </div>
 
           <button
